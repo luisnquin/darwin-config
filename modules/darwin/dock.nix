@@ -5,7 +5,7 @@
       username = config.system.primaryUser;
       entries = [
         {path = "/System/Applications/App Store.app";}
-        {path = "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/";}
+        {path = "/Users/${config.system.primaryUser}/Applications/Home Manager Apps/Helium.app/";}
         {path = "/System/Applications/System Settings.app";}
         {path = "/Applications/Ghostty.app/";}
         {path = "/System/Applications/Calendar.app/";}
