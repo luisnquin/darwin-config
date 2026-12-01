@@ -32,6 +32,13 @@
         systems.follows = "systems";
       };
     };
+    helium-browser = {
+      url = "github:0xc000022070/helium-browser-flake";
+      inputs = {
+        home-manager.follows = "home-manager";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {

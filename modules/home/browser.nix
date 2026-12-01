@@ -1,5 +1,20 @@
 {
   flake.modules.homeManager.browser = {
+    programs.helium-browser = {
+      enable = true;
+      commandLineArgs = ["--no-default-browser-check"];
+      crashReporting = "disabled";
+
+      extensions = [
+        {id = "ficfmibkjjnpogdcfhfokmihanoldbfe";}
+        {id = "dffbjiomnajbmlhjelpipfldgkijdemn";}
+        {id = "ldpochfccmkkmhdbclfhpagapcfdljkj";}
+        {id = "mefhakmgclhhfbdadeojlkbllmecialg";}
+      ];
+
+      profiles.default.services.browserUpdates = false;
+    };
+
     programs.zen-browser = {
       enable = true;
 

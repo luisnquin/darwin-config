@@ -100,6 +100,29 @@
         "type": "github"
       }
     },
+    "helium-browser": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796093206,
+        "narHash": "sha256-4xBr3w5C2g+2HO5WrXbBBiavl9sm89dUqdxDn5ad2GI=",
+        "owner": "0xc000022070",
+        "repo": "helium-browser-flake",
+        "rev": "65fc884aa46fa7fcaf0839af1ff4feb62c6726af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xc000022070",
+        "repo": "helium-browser-flake",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -259,11 +282,11 @@
       },
       "locked": {
         "dir": "overlays",
-        "lastModified": 1796054937,
-        "narHash": "sha256-WpsqAgmO1tlJRkiYKofp6ZeGkGlCnOJ/cUhYotKkJAs=",
+        "lastModified": 1796089783,
+        "narHash": "sha256-g6PpurNFwbU8s8AFf2h2fDN5nImp4ZPUQFUDNqn3PyU=",
         "owner": "luisnquin",
         "repo": "nixos-config",
-        "rev": "ee6c5dba18b26f0e503be4b4e1499158de4aec35",
+        "rev": "22a002046a6b3fdd73986f9c310e0a945efcc92f",
         "type": "github"
       },
       "original": {
@@ -385,6 +408,7 @@
       "inputs": {
         "black-terminal": "black-terminal",
         "flake-parts": "flake-parts",
+        "helium-browser": "helium-browser",
         "home-manager": "home-manager",
         "identity": "identity",
         "nix-darwin": "nix-darwin",

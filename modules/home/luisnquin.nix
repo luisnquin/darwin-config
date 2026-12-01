@@ -1,7 +1,10 @@
 {inputs, ...}: {
   flake.modules.homeManager.luisnquin = {
     imports =
-      [inputs.zen-browser.homeModules.default]
+      [
+        inputs.helium-browser.homeModules.default
+        inputs.zen-browser.homeModules.default
+      ]
       ++ (with inputs.self.modules.homeManager; [
         android
         browser
