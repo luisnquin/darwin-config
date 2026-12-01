@@ -110,11 +110,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796093206,
-        "narHash": "sha256-4xBr3w5C2g+2HO5WrXbBBiavl9sm89dUqdxDn5ad2GI=",
+        "lastModified": 1796094187,
+        "narHash": "sha256-FVhqlAI5YfvN4a4qg/cUUYScAEikN/gB9N0KFkAuKLs=",
         "owner": "0xc000022070",
         "repo": "helium-browser-flake",
-        "rev": "65fc884aa46fa7fcaf0839af1ff4feb62c6726af",
+        "rev": "e11c1245768dcaccf8c3baec6f35de6cc4460e46",
         "type": "github"
       },
       "original": {
