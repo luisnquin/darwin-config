@@ -15,6 +15,7 @@
       nix
       openssh
       power
+      rex
       roomy
       shared
       signedApps
