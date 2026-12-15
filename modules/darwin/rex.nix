@@ -32,9 +32,11 @@
     };
 
     # `rex server install` covers only Linux and Windows; without this the server exists only while the app or CLI has spawned it.
+    # Runs the cask's Developer ID-signed helper, not the adhoc-signed store binary: TCC attributes every shell the server spawns
+    # to it, and only a stable signature keeps the one-time Removable Volumes grant for /ext across updates.
     launchd.user.agents.rex-server.serviceConfig = {
       ProgramArguments = [
-        "${config.home-manager.users.${config.system.primaryUser}.programs.rex.package}/bin/rex"
+        "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
         "server"
         "run"
         "--tailscale"
