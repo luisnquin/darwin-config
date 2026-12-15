@@ -31,6 +31,20 @@
       };
     };
 
+    # `rex server install` covers only Linux and Windows; without this the server exists only while the app or CLI has spawned it.
+    launchd.user.agents.rex-server.serviceConfig = {
+      ProgramArguments = [
+        "${config.home-manager.users.${config.system.primaryUser}.programs.rex.package}/bin/rex"
+        "server"
+        "run"
+        "--tailscale"
+        "--tailscale-hostname"
+        "rose-rex"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+    };
+
     # nix-darwin resets PATH per shell; keep the CLI that matches the running Rex server first.
     environment.interactiveShellInit = ''
       if [ -n "$REX_BIN_DIR" ]; then
