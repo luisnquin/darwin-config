@@ -3,6 +3,7 @@
     shared.tmux = {
       enable = true;
       autoStart = true;
+      autoStartSkipEnv = ["REX_BLOCK"];
       theme = {
         plugin = pkgs.tmuxPlugins.rose-pine;
         extraConfig = "";
