@@ -49,6 +49,9 @@
         askForPasswordDelay = 60 * 20;
       };
 
+      # App Store auto-updates replace Xcode and leave its system packages pending an admin password.
+      CustomSystemPreferences."/Library/Preferences/com.apple.commerce".AutoUpdate = false;
+
       CustomUserPreferences = {
         NSGlobalDomain = {
           NSQuitAlwaysKeepsWindows = false;
