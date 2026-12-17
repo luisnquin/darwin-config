@@ -1,18 +1,8 @@
 {inputs, ...}: {
-  flake.modules.darwin.homebrew = {
-    config,
-    pkgs,
-    ...
-  }: let
-    sponsorbarTap = pkgs.runCommand "homebrew-sponsorbar-tap" {} ''
-      cp -R ${./homebrew} "$out"
-    '';
-  in {
+  flake.modules.darwin.homebrew = {config, ...}: {
     nix-homebrew = {
       enable = true;
       user = config.system.primaryUser;
-      taps."luisnquin/homebrew-sponsorbar" = sponsorbarTap;
-      trust.taps = ["luisnquin/sponsorbar"];
     };
 
     homebrew = {
@@ -29,8 +19,6 @@
         };
       };
 
-      taps = ["luisnquin/sponsorbar"];
-
       # CocoaPods must come from Homebrew: the nixpkgs build is not on PATH for
       # Xcode, so iOS pod installs resolve this one. Undeclared it counted as
       # drift, and `brew bundle --cleanup` exits non-zero on drift, which aborts
@@ -43,7 +31,6 @@
         "android-commandlinetools"
         "android-studio"
         "ghostty"
-        "luisnquin/sponsorbar/sponsorbar"
       ];
     };
   };
