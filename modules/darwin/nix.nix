@@ -1,12 +1,41 @@
 {inputs, ...}: {
-  flake.modules.darwin.nix = {pkgs, ...}: {
-    nix = {
-      enable = true;
-      settings.experimental-features = "nix-command flakes";
-      package = pkgs.lix;
-      optimise.automatic = true;
-      channel.enable = false;
-      linux-builder.enable = true;
+  flake.modules.darwin.nix = {
+    config,
+    lib,
+    ...
+  }: {
+    determinateNix = {
+      customSettings = {
+        eval-cores = 0;
+        lazy-trees = true;
+        # The module points this at the file below, which would drop every
+        # other registry entry. That file is already read as the system registry.
+        flake-registry = lib.mkForce null;
+      };
+      determinateNixd = {
+        # Aborts on dead .app bundles, so roomy-gc collects instead.
+        garbageCollector.strategy = "disabled";
+        telemetry.sentry.endpoint = null;
+      };
+      nixosVmBasedLinuxBuilder.enable = true;
+      registry.nixpkgs.to = {
+        type = "path";
+        path = config.nixpkgs.flake.source;
+      };
+      shellCompletions.enable = false;
+    };
+
+    environment.variables.NIX_PATH = "nixpkgs=flake:nixpkgs";
+
+    launchd.daemons.nix-optimise = {
+      command = "/nix/var/nix/profiles/default/bin/nix-store --optimise";
+      serviceConfig.StartCalendarInterval = [
+        {
+          Weekday = 7;
+          Hour = 4;
+          Minute = 15;
+        }
+      ];
     };
 
     nixpkgs = {

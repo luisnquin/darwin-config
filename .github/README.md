@@ -9,7 +9,8 @@
    components and to accept the license. Nothing in the switch needs it, but
    MiniSim drives its iOS simulators through it at runtime. Start the download
    now; the steps below run alongside it
-5. Install nix via [Lix variant](https://lix.systems/install/#on-any-other-linuxmacos-system)
+5. Install [Determinate Nix](https://docs.determinate.systems/) with its macOS package. It upgrades outside
+   of this flake: `sudo determinate-nixd upgrade`
 6. Generate ssh key: `ssh-keygen -t ed25519 -C "your_email@example.com"`
 7. Add the generated key to your github account
 8. Clone this repo: `nix run nixpkgs#git -- clone git@github.com:luisnquin/darwin-config.git ~/.dotfiles`

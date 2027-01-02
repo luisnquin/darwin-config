@@ -15,14 +15,14 @@
   # "Trim old generations" tip copies `sudo roomy-gc`, which is why the script
   # ships with the app's module.
   roomyGc = pkgs.writeShellScriptBin "roomy-gc" ''
-    ${config.nix.package}/bin/nix-store --gc --print-dead 2>/dev/null \
+    /nix/var/nix/profiles/default/bin/nix-store --gc --print-dead 2>/dev/null \
       | while read -r path; do
         if [ -d "$path/Applications" ]; then
           echo "purging app bundle $path"
           rm -rf "$path"
         fi
       done
-    exec ${config.nix.package}/bin/nix-collect-garbage --delete-older-than 14d
+    exec /nix/var/nix/profiles/default/bin/nix-collect-garbage --delete-older-than 14d
   '';
 
   lowOn = volumes: ''

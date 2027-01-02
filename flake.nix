@@ -12,6 +12,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    determinate = {
+      url = "github:DeterminateSystems/determinate";
+      inputs = {
+        determinate-nixd-aarch64-darwin.follows = "";
+        determinate-nixd-aarch64-linux.follows = "";
+        determinate-nixd-x86_64-linux.follows = "";
+        nix.follows = "";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     black-terminal.url = "github:luisnquin/black-terminal";
     identity = {
       url = "github:luisnquin/luisnquin";
@@ -54,6 +64,7 @@
 
   outputs = {
     black-terminal,
+    determinate,
     flake-parts,
     home-manager,
     nix-homebrew,
@@ -89,6 +100,7 @@
           darwinConfigurations."rose" = nix-darwin.lib.darwinSystem {
             modules = [
               black-terminal.darwinModules.default
+              determinate.darwinModules.default
               nix-homebrew.darwinModules.default
               home-manager.darwinModules.default
               {

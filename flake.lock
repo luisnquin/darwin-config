@@ -57,6 +57,30 @@
         "type": "github"
       }
     },
+    "determinate": {
+      "inputs": {
+        "determinate-nixd-aarch64-darwin": [],
+        "determinate-nixd-aarch64-linux": [],
+        "determinate-nixd-x86_64-linux": [],
+        "nix": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798060810,
+        "narHash": "sha256-vHqby6typV06rd1tQu1dqCdygAdj4pWCUo8E2Ta5hU0=",
+        "owner": "DeterminateSystems",
+        "repo": "determinate",
+        "rev": "0708f5aebb7de7751ac1b4af184a103d086bf3d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DeterminateSystems",
+        "repo": "determinate",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -424,6 +448,7 @@
     "root": {
       "inputs": {
         "black-terminal": "black-terminal",
+        "determinate": "determinate",
         "flake-parts": "flake-parts",
         "helium-browser": "helium-browser",
         "home-manager": "home-manager",
